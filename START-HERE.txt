@@ -1,0 +1,26 @@
+BOSS BUFFER 0.3.2
+
+1) Extract this folder.
+2) Open index.html in Chrome, Edge or Firefox (WebGL enabled).
+3) Choose English or Español.
+4) Click START DAY 1. The background music begins after this click.
+5) Look towards the CRT monitor and press E.
+6) Open WebBrowser, then GameZone.
+7) Play Click Rush, Snake or Traffic Light.
+
+GAME CONTROLS
+- Click Rush: click the large button for 15 seconds. Use Play Again to restart and View Record to see your best.
+- Snake: arrow keys / WASD or the on-screen arrows. Three lives; avoid walls and your own tail.
+- Traffic Light: click only while the light is green. WAIT and red are unsafe; three lives.
+
+RECORDS
+Each game has its own personal best, saved locally in the browser.
+
+AUDIO
+The supplied track is named assets/audio/boss-buffer-office-lounge.mp3. Music and sound effects can be toggled separately in GameZone.
+
+OFFICE CONTROLS
+- Mouse: look around (captured while in the office)
+- E: enter / leave the computer
+- Hold C: zoom the office view
+- Esc: release mouse capture or leave the computer

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#10151b">
+  <title>BOSS BUFFER — Prototype 0.3.2</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="game" aria-label="BOSS BUFFER">
+    <canvas id="scene" aria-label="BOSS BUFFER 3D office scene"></canvas>
+
+    <div id="crosshair" class="hidden" aria-hidden="true"><span></span></div>
+
+    <div id="look-hint" class="hint hidden">
+      <span class="keycap">E</span><span>USE COMPUTER</span>
+    </div>
+    <div id="computer-hint" class="hint hidden">
+      <span class="keycap">E</span><span>RETURN TO OFFICE</span>
+    </div>
+    <div id="resume-hint" class="resume-hint hidden">
+      <span>Mouse look is paused.</span>
+      <button id="resume-button" type="button">CLICK TO RESUME</button>
+    </div>
+
+    <section id="os-view" class="os-view hidden" aria-label="OfficeOS desktop">
+      <header class="os-topbar">
+        <div class="os-brand"><span class="brand-mark">B</span><strong>OfficeOS</strong><span class="os-version">Personal Edition</span></div>
+        <div class="os-system-status"><span class="status-dot"></span><span id="os-status-text">SYSTEM READY</span></div>
+      </header>
+      <div id="os-desktop" class="os-desktop">
+        <div class="desktop-icons" aria-label="Desktop applications">
+          <button class="desktop-icon" data-app="worktasks" type="button"><span class="app-icon work-icon">▦</span><span>WorkTasks</span></button>
+          <button class="desktop-icon" data-app="browser" type="button"><span class="app-icon browser-icon">◎</span><span>WebBrowser</span></button>
+          <button class="desktop-icon" data-app="securitycam" type="button"><span class="app-icon camera-icon">◉</span><span>SecurityCam</span></button>
+          <button class="desktop-icon" data-app="mailbox" type="button"><span class="app-icon mail-icon">✉</span><span>MailBox</span></button>
+          <button class="desktop-icon" data-app="myfiles" type="button"><span class="app-icon files-icon">▤</span><span id="desktop-myfiles-label">My Files</span></button>
+        </div>
+        <div id="os-welcome-card" class="os-welcome-card">
+          <div class="welcome-eyebrow" id="os-welcome-eyebrow">BOSS BUFFER · FIRST WORKDAY</div>
+          <h1 id="os-welcome-title">Welcome to your workspace.</h1>
+          <p id="os-welcome-body">Click an icon to open an application. You can move, minimize, maximize and close its window.</p>
+          <div class="welcome-status"><span></span><span id="os-welcome-status">All systems operational</span></div>
+          <div class="welcome-shortcuts"><span data-i18n="workTag">WORK</span><span data-i18n="emailTag">EMAIL</span><span data-i18n="webTag">WEB</span></div>
+        </div>
+        <div id="os-window-layer" class="os-window-layer" aria-live="off"></div>
+        <div id="os-notifications" class="os-notifications" aria-live="polite"></div>
+        <div class="os-build">OFFICEOS 2000 · PERSONAL EDITION</div>
+        <div id="os-start-menu" class="os-start-menu hidden">
+          <div class="start-menu-header"><span class="start-menu-avatar">B</span><div><strong>OfficeOS</strong><small>Personal Edition</small></div></div>
+          <button type="button" data-app="worktasks"><span class="menu-app work-icon">▦</span> WorkTasks</button>
+          <button type="button" data-app="mailbox"><span class="menu-app mail-icon">✉</span> MailBox</button>
+          <button type="button" data-app="browser"><span class="menu-app browser-icon">◎</span> WebBrowser</button>
+          <button type="button" data-app="securitycam"><span class="menu-app camera-icon">◉</span> SecurityCam</button>
+          <div class="start-menu-footer"><span id="start-menu-goodluck">Good luck today.</span><span>v1.0</span></div>
+        </div>
+      </div>
+      <footer class="os-taskbar">
+        <button id="os-start-button" class="start-button" type="button"><span class="start-orb">✦</span> <span id="os-start-label">Start</span></button>
+        <div id="os-taskbar-apps" class="taskbar-apps"></div>
+        <div class="taskbar-spacer"></div>
+        <div class="taskbar-tray"><span class="tray-status">●</span><span>◖</span><time id="os-clock">09:15</time></div>
+      </footer>
+      <div class="os-exit-note"><span id="os-exit-label">PRESS E TO RETURN TO THE OFFICE</span></div>
+    </section>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <div id="boot-screen" class="boot-screen">
+      <div class="boot-card main-menu-card">
+        <div class="boot-logo">B<span>B</span></div>
+        <div class="boot-title">BOSS BUFFER</div>
+        <div class="boot-subtitle" data-i18n="menuSubtitle">OFFICE SIMULATOR</div>
+        <div class="language-picker">
+          <span data-i18n="languageLabel">LANGUAGE</span>
+          <div class="language-options">
+            <button type="button" class="language-button active" data-language="en">English</button>
+            <button type="button" class="language-button" data-language="es">Español</button>
+          </div>
+        </div>
+        <p class="boot-instructions" id="menu-instructions">Your first shift begins at 09:15. Complete your duties before the afternoon break.</p>
+        <button id="enter-button" type="button">START DAY 1</button>
+        <div class="boot-caption">PROTOTYPE 0.3.2 · ARCADE UPDATE</div>
+      </div>
+    </div>
+
+    <aside id="task-hud" class="task-hud hidden" aria-live="polite">
+      <header class="task-hud-header">
+        <div><strong id="task-hud-title">TODAY'S TASKS</strong><small id="task-hud-phase">WORK PERIOD</small></div>
+        <div class="task-hud-percent" id="task-hud-percent">0%</div>
+        <button id="task-hud-toggle" type="button" aria-label="Collapse tasks">−</button>
+      </header>
+      <div class="task-hud-progress"><span id="task-hud-progress-fill"></span></div>
+      <div id="task-hud-items" class="task-hud-items"></div>
+      <div class="task-hud-footer"><span id="task-hud-clock">09:15</span><span id="task-hud-count">0 / 12</span></div>
+    </aside>
+
+    <section id="day-summary" class="day-summary hidden" aria-modal="true" role="dialog" aria-labelledby="summary-title">
+      <div class="day-summary-card">
+        <div class="summary-eyebrow" id="summary-eyebrow">BOSS BUFFER · DAILY REPORT</div>
+        <h1 id="summary-title">Day complete!</h1>
+        <p id="summary-subtitle">Your shift has ended.</p>
+        <div id="day-summary-content" class="day-summary-content"></div>
+        <button id="next-day-button" type="button">START NEXT DAY</button>
+      </div>
+    </section>
+
+    <div id="help-panel" class="help-panel closed">
+      <div class="help-title">BOSS BUFFER <span>PROTOTYPE 0.3.2</span></div>
+      <div class="help-row"><kbd>MOUSE</kbd><span data-i18n="helpMouse">Look around (captured)</span></div>
+      <div class="help-row"><kbd>E</kbd><span data-i18n="helpE">Enter / leave the computer</span></div>
+      <div class="help-row"><kbd>HOLD C</kbd><span data-i18n="helpC">Zoom the view while held</span></div>
+      <div class="help-row"><kbd>ESC</kbd><span data-i18n="helpEsc">Release mouse capture</span></div>
+      <div class="help-foot"><span data-i18n="helpFoot">You stay seated. Move the mouse to look; you cannot walk around.</span></div>
+      <button id="dismiss-help" type="button" data-i18n="gotIt">GOT IT</button>
+    </div>
+  </main>
+  <script src="js/game-system.js"></script>
+  <script src="js/game-audio.js"></script>
+  <script src="js/minigames.js"></script>
+  <script src="js/officeos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

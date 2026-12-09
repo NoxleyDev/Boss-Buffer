@@ -1,0 +1,8 @@
+BOSS BUFFER 0.3.2 — Audio asset
+
+Included file: assets/audio/boss-buffer-office-lounge.mp3
+Original uploaded filename: andriih-elevator-elevator-music-599228.mp3
+Track attribution: supplied by the user, who identified it as a Pixabay track.
+The audio content has not been edited; only the filename was changed for the project.
+
+All in-game sound effects are synthesized at runtime with the Web Audio API.
